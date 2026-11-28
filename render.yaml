@@ -1,5 +1,5 @@
 services:
-  # Backend API + MCP server
+  # ── Backend: REST API + MCP server ──────────────────────────────────────────
   - type: web
     name: renewalradar-server
     runtime: node
@@ -7,7 +7,7 @@ services:
     plan: free
     rootDir: server
     buildCommand: npm install && npx prisma generate && npm run build
-    startCommand: npm start
+    startCommand: npx prisma migrate deploy && node dist/index.js
     envVars:
       - key: NODE_ENV
         value: production
@@ -18,7 +18,7 @@ services:
       - key: FRONTEND_URL
         value: https://renewalradar.onrender.com
 
-  # Frontend static site
+  # ── Frontend: React SPA ──────────────────────────────────────────────────────
   - type: web
     name: renewalradar
     runtime: static
@@ -37,6 +37,7 @@ services:
         source: /*
         destination: /index.html
 
+# ── Database ────────────────────────────────────────────────────────────────
 databases:
   - name: renewalradar-db
     region: singapore

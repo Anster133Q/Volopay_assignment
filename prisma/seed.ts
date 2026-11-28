@@ -5,7 +5,6 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('🌱 Seeding demo data...');
 
-  // Clear existing demo data
   await prisma.subscription.deleteMany({ where: { is_demo: true } });
 
   const demoSubs = [
@@ -16,13 +15,13 @@ async function main() {
       description: 'Team communication platform. 45 members.',
       amount: 3375,
       currency: 'INR',
-      billing_cycle: 'monthly' as const,
+      billing_cycle: 'monthly',
       renewal_date: new Date('2027-01-15'),
       cancellation_deadline: new Date('2027-01-08'),
       notice_period_days: 7,
       owner: 'Aniket Sharma',
-      status: 'active' as const,
-      auto_renewal: 'yes' as const,
+      status: 'active',
+      auto_renewal: 'yes',
       reminder_days_before: 14,
       is_demo: true,
     },
@@ -33,13 +32,13 @@ async function main() {
       description: 'Annual enterprise support plan for all AWS services.',
       amount: 85000,
       currency: 'INR',
-      billing_cycle: 'yearly' as const,
+      billing_cycle: 'yearly',
       renewal_date: new Date('2027-03-01'),
       cancellation_deadline: new Date('2027-02-01'),
       notice_period_days: 30,
       owner: 'Priya Mehta',
-      status: 'under_review' as const,
-      auto_renewal: 'yes' as const,
+      status: 'under_review',
+      auto_renewal: 'yes',
       reminder_days_before: 60,
       is_demo: true,
     },
@@ -50,13 +49,13 @@ async function main() {
       description: 'Company wiki, project docs, and meeting notes.',
       amount: 8000,
       currency: 'INR',
-      billing_cycle: 'yearly' as const,
+      billing_cycle: 'yearly',
       renewal_date: new Date('2026-12-20'),
       cancellation_deadline: new Date('2026-12-10'),
       notice_period_days: 10,
       owner: 'Rahul Verma',
-      status: 'active' as const,
-      auto_renewal: 'yes' as const,
+      status: 'active',
+      auto_renewal: 'yes',
       reminder_days_before: 30,
       is_demo: true,
     },
@@ -67,13 +66,11 @@ async function main() {
       description: 'CRM and email marketing platform. 10 seats.',
       amount: 45000,
       currency: 'INR',
-      billing_cycle: 'quarterly' as const,
+      billing_cycle: 'quarterly',
       renewal_date: new Date('2027-02-10'),
-      cancellation_deadline: null,
-      notice_period_days: null,
       owner: 'Deepika Singh',
-      status: 'active' as const,
-      auto_renewal: 'no' as const,
+      status: 'active',
+      auto_renewal: 'no',
       reminder_days_before: 30,
       is_demo: true,
     },
@@ -84,13 +81,11 @@ async function main() {
       description: 'Source code management for 20 developers.',
       amount: 7920,
       currency: 'INR',
-      billing_cycle: 'yearly' as const,
+      billing_cycle: 'yearly',
       renewal_date: new Date('2027-05-15'),
-      cancellation_deadline: null,
-      notice_period_days: null,
       owner: 'Aniket Sharma',
-      status: 'renewal_approved' as const,
-      auto_renewal: 'yes' as const,
+      status: 'renewal_approved',
+      auto_renewal: 'yes',
       reminder_days_before: 30,
       is_demo: true,
     },
@@ -101,13 +96,11 @@ async function main() {
       description: 'Video conferencing for remote team. 25 hosts.',
       amount: 1250,
       currency: 'INR',
-      billing_cycle: 'monthly' as const,
+      billing_cycle: 'monthly',
       renewal_date: new Date('2026-12-05'),
-      cancellation_deadline: null,
-      notice_period_days: null,
       owner: 'Priya Mehta',
-      status: 'cancellation_planned' as const,
-      auto_renewal: 'yes' as const,
+      status: 'cancellation_planned',
+      auto_renewal: 'yes',
       reminder_days_before: 7,
       is_demo: true,
     },
@@ -121,10 +114,5 @@ async function main() {
 }
 
 main()
-  .catch(e => {
-    console.error(e);
-    process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+  .catch(e => { console.error(e); process.exit(1); })
+  .finally(async () => { await prisma.$disconnect(); });
